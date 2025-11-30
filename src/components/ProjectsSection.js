@@ -1,5 +1,5 @@
 import React, { useMemo, useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom"; 
+import { useNavigate } from "react-router-dom";
 
 const ProjectsSection = () => {
   const navigate = useNavigate();
@@ -15,7 +15,7 @@ const ProjectsSection = () => {
       desc: "Touchless IR-based dispenser—hygienic, reliable, low-power.",
     },
     {
-      title: "Smart Energy Monitoring Devices",
+      title: "Smart Energy Monitoring System",
       type: "Future Project",
       icon: (
         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -33,6 +33,7 @@ const ProjectsSection = () => {
         </svg>
       ),
       desc: "Environment, access & assets in one dashboard with automation.",
+      subProducts: ["Smart Dustbin Monitoring System", "Indoor Air Quality Monitoring System", "Occupancy Counting System"],
     },
     {
       title: "IoT Automation Gateways",
@@ -48,7 +49,7 @@ const ProjectsSection = () => {
 
   const [filter, setFilter] = useState("All");
   const [isMobile, setIsMobile] = useState(false);
-  
+
   // Check screen size for responsive adjustments
   useEffect(() => {
     const checkIsMobile = () => setIsMobile(window.innerWidth < 768);
@@ -87,7 +88,7 @@ const ProjectsSection = () => {
         </div>
 
         {/* Filter */}
-        <div className="d-flex justify-content-center mb-5">
+       {/* <div className="d-flex justify-content-center mb-5">
           <div className="nav nav-pills flex-nowrap flex-md-wrap justify-content-center" role="tablist" aria-label="Project filter">
             {["All", "Product", "Future Project"].map((tab) => {
               const active = filter === tab;
@@ -115,7 +116,7 @@ const ProjectsSection = () => {
               );
             })}
           </div>
-        </div>
+        </div>*/}
 
         {/* Cards */}
         <div className="row g-4 justify-content-center">
@@ -123,18 +124,23 @@ const ProjectsSection = () => {
             <div key={idx} className="col-12 col-sm-10 col-md-6 col-lg-4 col-xl-3">
               <div
                 className="card h-100 product-card border-0"
-                style={{ 
-                  background: "var(--card)", 
+                style={{
+                  background: "var(--card)",
                   borderRadius: "16px",
                   border: "1px solid var(--cardborder)",
-                  cursor: it.title === "Contactless Water Dispenser" ? "pointer" : "default",
+                  cursor: (it.title === "Contactless Water Dispenser" || it.title === "Smart Energy Monitoring System" || it.title === "Smart Facility Monitoring System") ? "pointer" : "default",
                 }}
                 onClick={() => {
                   if (it.title === "Contactless Water Dispenser") {
                     navigate("/products/contactless-water-dispenser");
+                  } else if (it.title === "Smart Energy Monitoring System") {
+                    navigate("/products/smart-energy-monitoring-system");
+                  } else if (it.title === "Smart Facility Monitoring System") {
+                    navigate("/products/smart-facility-monitoring-system");
                   }
                 }}
               >
+
                 <div className="card-body d-flex flex-column text-center p-4 p-md-4 p-lg-4">
                   {/* Icon */}
                   <div
@@ -149,7 +155,7 @@ const ProjectsSection = () => {
                   >
                     {it.icon}
                   </div>
-                  
+
                   {/* Type badge */}
                   <span
                     className="badge rounded-pill px-3 py-2 mb-3"
@@ -159,18 +165,19 @@ const ProjectsSection = () => {
                       fontSize: "0.75rem",
                     }}
                   >
-                    {it.type}
+                    {it.title}
                   </span>
-                  
-                  {/* Title */}
+
+                  {/* Title 
                   <h3 className="h5 mb-3 flex-grow-0" style={{ color: "var(--secondarytext)" }}>
                     {it.title}
-                  </h3>
+                  </h3>*/}
 
                   {/* Description */}
                   <p className="mb-0 flex-grow-0" style={{ color: "var(--secondarytext)", opacity: 0.8, fontSize: "0.95rem" }}>
                     {it.desc}
                   </p>
+                  
                 </div>
               </div>
             </div>

@@ -13,6 +13,8 @@ import {useNavigate, useLocation } from "react-router-dom";
 import RFQCreate from "./pages/RFQCreate"; 
 import About from "./pages/About";
 import ContactlessWaterDispenser from "./products/ContactlessWaterDispenser";
+import SmartEnergyMonitoringSystem from "./products/SmartEnergyMonitoringSystem";
+import SmartFacilityMonitoringSystem from "./products/SmartFacilityMonitoringSystem";
 
 function Home({ scrollToSection }) {
   const navigate = useNavigate();
@@ -53,6 +55,8 @@ export default function App() {
         <Route path="/rfq" element={<RFQCreate />} />
         <Route path="/about" element={<About />} />
         <Route path="/products/contactless-water-dispenser" element={<ContactlessWaterDispenser />} />
+        <Route path="/products/smart-energy-monitoring-system" element={<SmartEnergyMonitoringSystem />} />
+        <Route path="/products/smart-facility-monitoring-system" element={<SmartFacilityMonitoringSystem />} />
       </Routes>
     </Router>
   );
